@@ -1,0 +1,15 @@
+Please read the attached instructions.
+
+Please give a report containing the following information
+
+- Your group ID (for example `BenammAdvDaBa26`), your names
+- The steps you followed and how your solution works
+- The namespace in which your jobs and/or deployments can be found (for example `adv-da-ba26-aalamo`)
+- The ID of the pod containing Neo4j
+- The Neo4j credentials, so that we can verify that the data is correctly stored in the database
+- The ID of the pod or pods whose logs prove that the loading actually happened
+- The loading time, in seconds, it took to load N + K nodes (N articles, K authors) together with an explanation of how this time can be recovered from the logs
+- A link to a clonable git repository containing the code, descriptors, scripts, and all other useful material
+- The report should be located at the root of this repository
+
+Good luck !

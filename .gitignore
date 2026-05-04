@@ -1,0 +1,20 @@
+# Neo4j data 
+neo4j_mount/data/
+neo4j_mount/logs/
+
+# Data
+*.jsonl
+
+# Python
+__pycache__/
+*.pyc
+.env
+
+# Docker
+.docker/
+
+
+# Kubernetes credentials
+local.yaml
+kubeconfig*
+*.kubeconfig

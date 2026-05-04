@@ -1,0 +1,33 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: dblp-loader
+  namespace: vande-adv-daba-26   # <-- replace with your namespace
+spec:
+  backoffLimit: 0             # do not retry on failure
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: loader
+          image: marcovanderbe/advdaba-loader:latest
+          resources:
+            requests:
+              memory: "512Mi"
+              cpu: "500m"
+            limits:
+              memory: "1Gi"
+              cpu: "2"
+          env:
+            - name: NEO4J_URI
+              value: "bolt://neo4j-service:7687"
+            - name: NEO4J_USER
+              value: "neo4j"
+            - name: NEO4J_PASSWORD
+              value: "test"
+            - name: DATA_URL
+              value: "http://vmrum.isc.heia-fr.ch/files/DBLP-Citation-network-V18.jsonl"
+            - name: MAX_NODES
+              value: "0"        # 0 = load everything
+            - name: BATCH_SIZE
+              value: "500"
